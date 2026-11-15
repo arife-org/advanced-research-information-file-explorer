@@ -44,6 +44,7 @@ basic_metadata = "arife.plugins.basic_metadata:BasicMetadataPlugin"
 pdf_research = "arife.plugins.pdf_research:PdfResearchPlugin"
 dataset_preview = "arife.plugins.dataset_preview:DatasetPreviewPlugin"
 image_exif = "arife.plugins.image_exif:ImageExifPlugin"
+archive_preview = "arife.plugins.archive_preview:ArchivePreviewPlugin"
 
 [tool.setuptools.packages.find]
 where = ["src"]

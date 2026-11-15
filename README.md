@@ -49,8 +49,10 @@ your research throws at it.
 - Built in: **Basic Metadata** (size, timestamps, MIME type, extension, no
   extra dependencies), **Research Paper (PDF)** (title/author/subject, page
   count, best-effort DOI extraction), **Dataset Preview** (row/column counts
-  and a first-row preview for CSV/TSV/JSON/JSON Lines), and **Image / EXIF**
-  (dimensions, format, camera make/model, exposure, ISO, focal length, ...).
+  and a first-row preview for CSV/TSV/JSON/JSON Lines), **Image / EXIF**
+  (dimensions, format, camera make/model, exposure, ISO, focal length, ...),
+  and **Archive Preview** (entry count, uncompressed size, and a file
+  listing for ZIP archives, no extra dependencies).
 - On-demand SHA-256 hashing of the selected file.
 - Inline image thumbnail preview in the detail panel (PNG, JPEG, BMP, GIF,
   and anything else Qt can decode), loaded on a background thread.
