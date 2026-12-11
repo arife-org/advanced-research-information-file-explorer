@@ -41,6 +41,8 @@ your research throws at it.
   "Location" column showing each result's path relative to the current
   folder.
 - Filter the current listing by filename as you type.
+- Address bar above the file table — type or paste a path and press
+  Enter to jump straight there (Ctrl+L to focus it).
 
 **Metadata, powered by plugins**
 

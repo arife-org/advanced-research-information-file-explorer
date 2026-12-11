@@ -65,6 +65,43 @@ def _wait_until(app, condition, timeout=2.0):
     return False
 
 
+def test_address_bar_navigates_to_typed_path(qapp, tmp_path):
+    from arife.gui.main_window import MainWindow
+
+    sub = tmp_path / "sub"
+    sub.mkdir()
+
+    window = MainWindow()
+    try:
+        assert window._address_bar.text() == str(window._current_root)
+
+        window._address_bar.setText(str(sub))
+        window._on_address_bar_entered()
+        assert _wait_until(qapp, lambda: window._current_root == sub)
+        assert window._address_bar.text() == str(sub)
+    finally:
+        window.close()
+
+
+def test_address_bar_rejects_nonexistent_path(qapp, tmp_path, monkeypatch):
+    from PySide6.QtWidgets import QMessageBox
+
+    from arife.gui.main_window import MainWindow
+
+    monkeypatch.setattr(QMessageBox, "warning", lambda *a, **k: None)
+
+    window = MainWindow()
+    try:
+        original_root = window._current_root
+        window._address_bar.setText(str(tmp_path / "does-not-exist"))
+        window._on_address_bar_entered()
+
+        assert window._current_root == original_root
+        assert window._address_bar.text() == str(original_root)
+    finally:
+        window.close()
+
+
 def test_navigation_history_back_and_forward(qapp, tmp_path):
     from arife.gui.main_window import MainWindow
 

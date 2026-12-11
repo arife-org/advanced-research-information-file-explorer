@@ -92,6 +92,7 @@ class MainWindow(QMainWindow):
         self._tree_view = self._build_tree_view()
         self._favorites_list = self._build_favorites_list()
         self._refresh_favorites_list()
+        self._address_bar = self._build_address_bar()
         self._search_box, self._recursive_checkbox, search_row = self._build_search_row()
         self._table_model, self._table_view = self._build_table_view()
 
@@ -104,6 +105,7 @@ class MainWindow(QMainWindow):
         middle_widget = QWidget()
         middle_layout = QVBoxLayout(middle_widget)
         middle_layout.setContentsMargins(0, 0, 0, 0)
+        middle_layout.addWidget(self._address_bar)
         middle_layout.addLayout(search_row)
         middle_layout.addWidget(self._table_view)
 
@@ -143,6 +145,12 @@ class MainWindow(QMainWindow):
         favorites_list.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         favorites_list.customContextMenuRequested.connect(self._on_favorite_context_menu)
         return favorites_list
+
+    def _build_address_bar(self) -> QLineEdit:
+        address_bar = QLineEdit()
+        address_bar.setPlaceholderText("Type a path and press Enter…")
+        address_bar.returnPressed.connect(self._on_address_bar_entered)
+        return address_bar
 
     def _build_search_row(self) -> tuple[QLineEdit, QCheckBox, QHBoxLayout]:
         search_box = QLineEdit()
@@ -201,6 +209,11 @@ class MainWindow(QMainWindow):
         self._forward_action.setEnabled(False)
         self._forward_action.triggered.connect(self._go_forward)
         file_menu.addAction(self._forward_action)
+
+        goto_action = QAction("&Go to Folder…", self)
+        goto_action.setShortcut("Ctrl+L")
+        goto_action.triggered.connect(self._focus_address_bar)
+        file_menu.addAction(goto_action)
 
         add_favorite_action = QAction("Add Current Folder to &Favorites", self)
         add_favorite_action.triggered.connect(lambda: self._add_favorite(self._current_root))
@@ -264,6 +277,7 @@ class MainWindow(QMainWindow):
     def _load_directory(self, path: Path) -> None:
         self._current_root = path
         self._search_box.clear()
+        self._address_bar.setText(str(path))
         self._app_settings.set_last_folder(path)
 
         self._scan_generation += 1
@@ -321,6 +335,19 @@ class MainWindow(QMainWindow):
     def _update_nav_actions(self) -> None:
         self._back_action.setEnabled(bool(self._history_back))
         self._forward_action.setEnabled(bool(self._history_forward))
+
+    def _focus_address_bar(self) -> None:
+        self._address_bar.setFocus()
+        self._address_bar.selectAll()
+
+    def _on_address_bar_entered(self) -> None:
+        text = self._address_bar.text().strip()
+        path = Path(text).expanduser()
+        if not path.is_dir():
+            QMessageBox.warning(self, "Folder not found", f'"{text}" is not a folder.')
+            self._address_bar.setText(str(self._current_root))
+            return
+        self._navigate_to(path)
 
     def _open_folder_dialog(self) -> None:
         directory = QFileDialog.getExistingDirectory(self, "Open Folder", str(self._current_root))

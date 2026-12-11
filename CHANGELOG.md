@@ -23,6 +23,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Folder to Favorites; remove via right-click in the Favorites panel.
 - **Archive Preview** plugin: entry count, uncompressed size, and a file
   listing for ZIP archives (stdlib `zipfile`, no extra dependency).
+- Address bar above the file table: type or paste a path and press Enter
+  to jump straight there (File → Go to Folder…, Ctrl+L, to focus it).
 
 ## [0.2.0] - 2026-10-27
 
