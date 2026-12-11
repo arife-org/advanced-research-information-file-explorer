@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-11
+
 ### Added
 - New Folder (File → New Folder…, Ctrl+Shift+N) and Rename (F2 or
   right-click → Rename…).
